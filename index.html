@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Clases de robótica LEGO</title>
+<meta name="claude:search" content="Web en español de clases particulares de robótica con LEGO SPIKE para uno o dos alumnos, en Manresa, en casa de quien da la clase o a domicilio. Presenta SPIKE Essential (6 a 9 años) y SPIKE Prime (10 a 14 años), fotos reales de robots, un robot que baila y saluda al tocar bloques de colores, precios, dudas y un formulario que calcula el precio y prepara el mensaje. Landing page de profesor particular o extraescolar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171c);--ink:light-dark(#17181c,#f6f4ec);--soft:light-dark(#54565e,#b9bac2);--line:light-dark(#d9d9dd,#3b3e48);--sun:light-dark(#ffd426,#e9b800);--sky:light-dark(#0a6fc2,#0b5595);--pink:light-dark(#c9116f,#ff6cb3);--card:light-dark(#fff,#20232b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+.in{max-width:1200px;margin:auto}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{max-width:64ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:#17181c;color:#fff;font:700 17px/1.2 Rubik,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3a3c45}.btn.alt{background:#fff;color:#17181c}.btn.alt:hover{background:#fff3b8}
+
+.hero{background:var(--sun);color:#17181c;padding:0 max(5vw,16px);overflow:hidden}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px 0}
+nav b{margin-right:auto;font-size:18px;font-weight:800}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding:clamp(14px,2.4vw,34px) 0 0}
+.top p{font-size:19px;margin:18px 0 24px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.prog{list-style:none;padding:0;color:#fff;font-weight:700;font-size:18px;line-height:1.25;max-width:330px;justify-self:end;width:100%}
+.prog svg{width:22px;height:22px;fill:#fff;flex:none}.prog li{display:flex;align-items:center;gap:12px;position:relative;padding:12px 16px 12px 18px;margin-bottom:3px;border-radius:7px;background:var(--c);transition:translate .2s}
+.prog li:not(:last-child)::after{content:"";position:absolute;left:24px;bottom:-7px;width:26px;height:8px;border-radius:0 0 6px 6px;background:var(--c);z-index:1}
+.prog li.on{translate:14px 0;outline:3px solid #17181c}
+.scene{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(200px,34vw,400px);margin-top:clamp(20px,2.5vw,36px);overflow:visible}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g{padding:clamp(40px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;gap:22px;color:#fff}
+.g1{background:var(--sky)}.g2{background:#23252d}
+.g .age{font-size:21px;font-weight:700}
+.g figure{height:374px;display:grid;place-items:center}
+.g figure svg{height:100%;max-width:100%}
+.g ul{padding-left:20px;display:grid;gap:8px}
+.g .btn{align-self:start;margin-top:auto}
+
+
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-top:32px}.gal figure{margin:0}.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}.cred{margin-top:8px!important;font-size:14px}.gal h3{margin-top:14px}.gal b{color:var(--pink);font-weight:700;font-size:16px}.gal p{color:var(--soft);font-size:16px}
+.note{margin-top:32px;font-size:15px;color:var(--soft)}
+.g .play{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;background:#373a45;border-radius:18px;padding:18px;color:#fff}.play>div{width:100%}
+#dice{background:#fff;color:#17181c;border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.3;min-height:70px;display:grid;align-items:center;margin-bottom:14px}
+.blocks{display:grid;gap:7px}.blocks button{min-height:48px;border:0;border-radius:9px;background:var(--c);color:#fff;font:800 18px/1.1 Rubik,sans-serif;text-align:left;padding:8px 16px;cursor:pointer;box-shadow:0 4px 0 #0005}.blocks button:active{translate:0 3px;box-shadow:none}.blocks button:focus-visible{outline-color:#fff}
+#cuerpo,#bi,#bd{transform-box:fill-box;transform-origin:50% 100%}#bi,#bd{transform-origin:50% 8%}
+.baila #cuerpo{animation:baila .5s ease-in-out 5}.baila #bi{animation:brazo .5s alternate infinite}.baila #bd{animation:brazo .5s alternate-reverse infinite}
+.saluda #bd{animation:saluda .4s ease-in-out alternate infinite}.salta #cuerpo{animation:salta .65s ease-out 4}.quiere #cuerpo{animation:late .6s ease-in-out 4}
+@keyframes baila{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes brazo{from{transform:rotate(-50deg)}to{transform:rotate(50deg)}}@keyframes saluda{from{transform:rotate(-125deg)}to{transform:rotate(-165deg)}}@keyframes salta{50%{transform:translateY(-12px) scaleY(1.02)}}@keyframes late{50%{transform:scale(1.04)}}
+@keyframes mece{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.two{font-size:19px;margin-top:10px}.two strong{font-size:30px;font-weight:800;color:var(--pink)}
+.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border-radius:16px;overflow:hidden;color:#fff}.where>div{padding:24px clamp(16px,3vw,32px);background:#6d3fc0}.where>div+div{background:#a50d5a}.where strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.2;margin:4px 0}
+#total{font-size:18px;background:#fff3b8;border-radius:8px;padding:12px 16px}#total b{font-size:26px}
+
+.price .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:32px}
+
+/* ondas */
+main>section,.g,footer{position:relative}
+main>.band::before,.g::before,footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(22px,3.4vw,44px);background:inherit;-webkit-mask:var(--o) 0 0/clamp(160px,25vw,320px) 100% repeat-x;mask:var(--o) 0 0/clamp(160px,25vw,320px) 100% repeat-x;pointer-events:none;z-index:2}
+:root{--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 44' preserveAspectRatio='none'%3E%3Cpath d='M0 22C53-7 107-7 160 22S267 51 320 22V44H0z'/%3E%3C/svg%3E");--v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 320' preserveAspectRatio='none'%3E%3Cpath d='M22 0C-7 53-7 107 22 160S51 267 22 320H44V0z'/%3E%3C/svg%3E")}
+.band,.g{padding-bottom:clamp(72px,9vw,124px)}
+@media(min-width:821px){.g2::after{content:"";position:absolute;top:0;bottom:0;right:calc(100% - 1px);width:32px;background:inherit;-webkit-mask:var(--v) 0 0/100% 280px repeat-y;mask:var(--v) 0 0/100% 280px repeat-y}.g2::before{left:-16px}}
+.how{background:#6d3fc0;color:#fff}.lead{font-size:19px;margin-top:12px}
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.fun button{position:relative;display:block;border:0;border-radius:22px;background:var(--c);color:#17181c;padding:16px 18px 24px;font:17px/1.4 Rubik,sans-serif;text-align:left;cursor:pointer;transform:rotate(var(--g));transition:transform .25s cubic-bezier(.3,1.8,.5,1);box-shadow:0 8px 0 #0003}
+.fun button:hover{transform:rotate(0) translateY(-8px)}.fun button:focus-visible{outline-color:#fff}.fun svg{display:block;width:100%;overflow:visible}.fun b{display:block;font-size:26px;font-weight:800;line-height:1.1;margin:14px 0 8px}
+.fun .up{animation:up .7s ease-out}.pz{position:absolute;left:50%;top:35%;width:18px;height:12px;border-radius:3px;pointer-events:none;z-index:3}
+.fun svg *{transform-box:fill-box;transform-origin:50% 100%}
+.f-fly{animation:fly 1.8s ease-in-out infinite alternate}.f-fire{transform-origin:50% 0!important;animation:fire .18s linear infinite alternate}.f-b{animation:cae 4s calc(var(--i)*.35s) cubic-bezier(.4,0,.6,1) infinite both}.f-car{animation:car 3s ease-in infinite}.f-pum{transform-origin:50% 50%!important;animation:pum 3s linear infinite}.f-dance{animation:mece .45s ease-in-out infinite alternate}.f-conf rect{animation:conf 1.6s linear infinite}.f-conf rect:nth-child(even){animation-delay:-.8s}
+@keyframes up{30%{transform:translateY(-34px) rotate(6deg)}60%{transform:translateY(0) rotate(-4deg)}80%{transform:translateY(-10px)}}@keyframes fly{to{transform:translateY(-14px) rotate(5deg)}}@keyframes fire{to{transform:scaleY(.6)}}@keyframes cae{0%{transform:translateY(-130px);opacity:0}14%{transform:none;opacity:1}18%{transform:scaleY(.86)}22%,86%{transform:none;opacity:1}100%{transform:none;opacity:0}}@keyframes car{0%{transform:none}45%,60%{transform:translateX(74px)}50%{transform:translateX(66px) rotate(-7deg)}100%{transform:none}}@keyframes pum{0%,43%{transform:scale(0)}48%,62%{transform:scale(1)}70%,100%{transform:scale(0)}}@keyframes conf{from{transform:translateY(-20px) rotate(0)}to{transform:translateY(90px) rotate(260deg);opacity:0}}
+
+.big{font-size:clamp(64px,9vw,108px);font-weight:800;line-height:1;letter-spacing:-.04em;margin:10px 0 6px}
+.big small{font-size:22px;letter-spacing:0;font-weight:700}
+.price .cols>div{border-top:5px solid var(--ink);padding-top:18px}
+
+.faq{background:light-dark(#fff3b8,#2b2716)}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
+details{border-bottom:1px solid var(--line)}summary{min-height:56px;padding:15px 0;font-weight:700;font-size:18px;cursor:pointer}details p{padding:0 0 20px;color:var(--soft)}
+
+.join{background:var(--sun);color:#17181c;color-scheme:light}
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 64px}
+.join .txt p{margin-top:16px}
+form{background:#fff;border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{font-weight:500;font-size:16px}.w{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:2px solid #85868e;border-radius:8px;background:#fff;color:#17181c;font:16px/1.4 Rubik,sans-serif}
+#contact a{font-size:clamp(30px,4vw,42px);font-weight:800;text-decoration:none;white-space:nowrap}#contact a:hover{text-decoration:underline}
+#out{white-space:pre-wrap;background:#fff3b8;border-radius:8px;padding:16px;font-size:16px}
+footer{background:#17181c;color:#d5d5da;font-size:15px;padding:32px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:820px){.top,.duo,.faq .in,.join .in{grid-template-columns:minmax(0,1fr)}.prog{justify-self:start;font-size:16px}.prog li{padding-block:9px}}
+@media(max-width:1000px){.fun{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)!important}.fun{gap:18px 12px}.fun button{padding:12px 12px 18px;font-size:16px}.fun b{font-size:21px}.gal{gap:28px 14px}.gal h3{font-size:18px}.where{grid-template-columns:minmax(0,1fr)}.g .play{padding:12px;gap:10px}.blocks button{padding:8px 12px;font-size:17px}nav a{font-size:15px}nav{gap:0 11px}nav b{width:100%}nav a:last-child{display:none}.price .cols,form{grid-template-columns:minmax(0,1fr)}.g1 figure{height:300px}}
+@keyframes spin{to{rotate:360deg}}@keyframes back{to{rotate:-360deg}}
+.wheel{animation:spin 26s linear infinite;transform-origin:0 0}.cab{animation:back 26s linear infinite;transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){.wheel,.cab,#amigo *,.fun *{animation:none!important}.saluda #bd{transform:rotate(-150deg)}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="in">
+<nav><b>Robótica Manresa</b><a href="#clases">Clases</a><a href="#robots">Robots</a><a href="#clase">La clase</a><a href="#precios">Precios</a><a href="#dudas">Dudas</a><a href="#plaza">Pedir clase</a></nav>
+<div class="top"><div><h1>Clases particulares de robótica con LEGO</h1>
+<p>Para uno o dos alumnos, en Manresa, en mi casa o en la tuya. Yo llevo las cajas; ellos construyen el robot y le dan vida.</p>
+<div class="cta"><a class="btn" href="#plaza">Pedir clase</a><button class="btn alt" id="run">¡Arranca el robot!</button></div></div>
+<ol class="prog" id="prog" aria-label="Programa del robot">
+<li style="--c:#8a6100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>¡Empezamos!</li><li style="--c:#c9116f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h10V4l9 8-9 8v-5H3z"/></svg>¡Adelante, robot!</li><li style="--c:#a84800"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>¿Ves un muro? ¡Ojo!</li><li style="--c:#c9116f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/></svg>¡Frena!</li><li style="--c:#6d3fc0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM7 8h3v3H7zm7 0h3v3h-3zM6 14h12a6 6 0 0 1-12 0z"/></svg>¡Sonríe!</li></ol></div>
+<svg class="scene" viewBox="180 56 560 304" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Robot de piezas con ruedas que avanza hacia un muro de ladrillos y se detiene antes de tocarlo">
+<defs><linearGradient id="t" x2="0" y2="1"><stop stop-color="#0a7bd6"/><stop offset="1" stop-color="#0a5ea8"/></linearGradient>
+<linearGradient id="w" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe3ea"/></linearGradient></defs>
+<g id="far" opacity=".5"></g><rect x="-1500" y="292" width="4000" height="200" fill="url(#t)"/><rect x="-1500" y="292" width="4000" height="5" fill="#5cb3f5"/>
+<g id="bricks"></g>
+<g id="bot"><ellipse cx="102" cy="303" rx="112" ry="8" fill="#063f73" opacity=".55"/>
+<rect x="24" y="222" width="150" height="26" rx="6" fill="#17181c"/><g fill="#5b5e69"><circle cx="40" cy="235" r="6"/><circle cx="62" cy="235" r="6"/><circle cx="84" cy="235" r="6"/><circle cx="106" cy="235" r="6"/><circle cx="128" cy="235" r="6"/><circle cx="150" cy="235" r="6"/></g>
+<rect x="28" y="118" width="124" height="104" rx="12" fill="url(#w)"/><path d="M28 196h124v14a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="#ff9d00"/><rect x="28" y="118" width="124" height="6" rx="3" fill="#fff"/>
+<rect x="55" y="128" width="70" height="64" rx="7" fill="#2a2c35"/><g id="mx"></g>
+<path d="M90 118V84" stroke="#17181c" stroke-width="7"/><circle cx="90" cy="76" r="11" fill="#c9116f"/><circle cx="87" cy="73" r="3.5" fill="#ff9ed0"/>
+<path d="M152 205h34" stroke="#17181c" stroke-width="12"/><rect x="172" y="168" width="38" height="50" rx="8" fill="#17181c"/><rect x="198" y="174" width="12" height="16" rx="5" fill="#fff"/><rect x="198" y="196" width="12" height="16" rx="5" fill="#fff"/>
+<path d="M150 150c26 0 34 4 36 20" fill="none" stroke="#17181c" stroke-width="4"/>
+<g class="wh" transform="translate(52 262)"><g><circle r="38" fill="#17181c"/><circle r="25" fill="#0fb5c9"/><path d="M0-22V22M-22 0H22M-16-16 16 16M16-16-16 16" stroke="#0a7f90" stroke-width="5"/><circle r="7" fill="#fff"/></g></g>
+<g class="wh" transform="translate(150 262)"><g><circle r="38" fill="#17181c"/><circle r="25" fill="#0fb5c9"/><path d="M0-22V22M-22 0H22M-16-16 16 16M16-16-16 16" stroke="#0a7f90" stroke-width="5"/><circle r="7" fill="#fff"/></g></g></g>
+<g id="ray"><path id="rl" stroke="#17181c" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><text id="rt" y="136" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="23" fill="#17181c"></text></g>
+</svg></div></header>
+<main>
+<section class="duo" id="clases">
+<article class="g g1"><div><p class="age">De 6 a 9 años</p><h2>SPIKE Essential</h2></div>
+<figure><svg id="noria" viewBox="-170 -165 340 330" role="img" aria-label="Noria de piezas LEGO movida por un motor"></svg></figure>
+<p>Para quien empieza. Montan historias con movimiento, como una noria o un coche, y las programan con bloques de iconos y, más adelante, de palabras.</p>
+<ul><li>Caja de 449 piezas con 4 minifiguras</li><li>2 motores, sensor de color y matriz de luces</li><li>Aprenden a ordenar pasos, probar, encontrar el fallo y contar lo que han hecho</li><li>Clases de 60 minutos</li></ul>
+<a class="btn alt" href="#plaza" data-g="SPIKE Essential">Pedir clase en Essential</a></article>
+<article class="g g2"><div><p class="age">De 10 a 14 años</p><h2>SPIKE Prime</h2></div>
+<figure class="play"><svg id="amigo" viewBox="-4 0 262 270" role="img" aria-label="Robot de piezas que reacciona a los bloques">
+<ellipse cx="110" cy="258" rx="78" ry="8" fill="#0f1015"/><g id="cuerpo">
+<path d="M110 50V24" stroke="#fff" stroke-width="6"/><circle cx="110" cy="18" r="11" fill="#ff6cb3"/>
+<rect x="56" y="214" width="36" height="42" rx="9" fill="#0fb5c9"/><rect x="128" y="214" width="36" height="42" rx="9" fill="#0fb5c9"/><path d="M56 242h36v6a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8zM128 242h36v6a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z" fill="#0a8595"/>
+<g id="bi"><rect x="20" y="152" width="22" height="58" rx="10" fill="#c9116f"/><circle cx="31" cy="212" r="13" fill="#ffd426"/></g>
+<g id="bd"><rect x="178" y="152" width="22" height="58" rx="10" fill="#c9116f"/><circle cx="189" cy="212" r="13" fill="#ffd426"/></g>
+<rect x="42" y="142" width="136" height="76" rx="12" fill="#ffd426"/><path d="M42 200h136v6a12 12 0 0 1-12 12H54a12 12 0 0 1-12-12z" fill="#e0a200"/><g fill="#e0a200"><circle cx="72" cy="170" r="9"/><circle cx="110" cy="170" r="9"/><circle cx="148" cy="170" r="9"/></g>
+<rect x="36" y="48" width="148" height="92" rx="16" fill="#fff"/><path d="M36 122h148v2a16 16 0 0 1-16 16H52a16 16 0 0 1-16-16z" fill="#ff9d00"/><rect x="66" y="56" width="88" height="62" rx="8" fill="#2a2c35"/><g id="cara"></g></g></svg>
+<div><p id="dice" role="status">Toca un bloque y mira qué hago</p><div class="blocks" id="blocks"><button style="--c:#c9116f" data-a="baila">¡Baila!</button><button style="--c:#0a6fc2" data-a="saluda">Saluda</button><button style="--c:#a84800" data-a="salta">Salta</button><button style="--c:#6d3fc0" data-a="quiere">Dame un beso</button></div></div></figure>
+<p>Para quien quiere ir más lejos. Programar empieza como un puzle: encajas bloques de colores y el robot obedece. Cuando lo dominan, dan el salto a Python, un lenguaje de programación de verdad.</p>
+<ul><li>Caja de 528 piezas con engranajes y ruedas grandes</li><li>3 motores y sensores de color, distancia y fuerza</li><li>Aprenden mecánica, bucles, condiciones, variables y a ajustar un robot con datos</li><li>Clases de 90 minutos</li></ul>
+<a class="btn alt" href="#plaza" data-g="SPIKE Prime">Pedir clase en Prime</a></article></section>
+
+<section class="band" id="robots"><div class="in"><h2>Robots que podrán construir</h2><div class="gal"><figure><img src="fotos/robot-engranajes.jpg" width="960" height="720" loading="lazy" alt="Robot LEGO SPIKE Prime real con ruedas azules, engranajes y un brazo rosa"><figcaption><h3>Robot con ruedas y engranajes</h3><b>SPIKE Prime</b><p>Motores, ruedas grandes y un brazo que se mueve con engranajes.</p></figcaption></figure><figure><img src="fotos/robot-sensor-color.jpg" width="960" height="720" loading="lazy" alt="Robot LEGO SPIKE Prime real con sensor de color sobre una cartulina roja"><figcaption><h3>Robot que ve los colores</h3><b>SPIKE Prime</b><p>El sensor de delante reconoce la tarjeta que tiene enfrente.</p></figcaption></figure><figure><img src="fotos/robot-brazo.jpg" width="960" height="720" loading="lazy" alt="Robot LEGO SPIKE Prime real con un brazo largo que mueve una tarjeta naranja"><figcaption><h3>Robot que ordena tarjetas</h3><b>SPIKE Prime</b><p>Un brazo largo lleva cada color a su sitio.</p></figcaption></figure></div>
+<p class="note">Los modelos de SPIKE Essential, como la noria o el carrusel, se pueden ver en la <a href="https://education.lego.com/es-es/product-resources/45345-spike-essential-resource-page/downloads/building-instructions">web de LEGO Education</a>.</p>
+<p class="note cred">Fotos de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Lego_Spike_Robot_1.jpg">Stilfehler</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>); Mattruffoni, <a href="https://commons.wikimedia.org/wiki/File:LegoSpikeRobotOrdinatoSensoreColoreSu02.jpg">sensor</a> y <a href="https://commons.wikimedia.org/wiki/File:LegoSpikeRobotOrdinatoSensoreColoreGiu01.jpg">brazo</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>).</p></div></section>
+
+<section class="band how" id="clase"><div class="in"><h2>Así de divertida es una clase</h2><p class="lead">Toca cada momento para verlo saltar.</p>
+<div class="fun" id="fun">
+<button style="--c:#ffd426;--g:-2deg"><svg viewBox="0 0 200 150" aria-hidden="true"><g class="f-fly"><path d="M100 14c22 18 28 44 24 74H76c-4-30 2-56 24-74z" fill="#fff"/><path d="M100 14c10 8 16 18 20 30H80c4-12 10-22 20-30z" fill="#d81f2a"/><circle cx="100" cy="60" r="11" fill="#0fb5c9" stroke="#17181c" stroke-width="4"/><path d="M76 66 56 98l22-8zM124 66l20 32-22-8z" fill="#d81f2a"/><path class="f-fire" d="M84 90h32l-16 42z" fill="#ff7a00"/></g></svg><b>¡Misión!</b><span>Llega un reto: llevar al astronauta a casa, salvar a la perrita…</span></button>
+<button style="--c:#8fd8f5;--g:1.5deg"><svg viewBox="0 0 200 150" aria-hidden="true"><g class="f-b" style="--i:0"><path d="M50 106h100v28H50zM60 98h16v8H60zM92 98h16v8H92zM124 98h16v8h-16z" fill="#0a6fc2"/></g><g class="f-b" style="--i:1"><path d="M50 70h50v28H50zM58 62h14v8H58zM80 62h14v8H80z" fill="#d81f2a"/></g><g class="f-b" style="--i:2"><path d="M100 70h50v28h-50zM108 62h14v8h-14zM130 62h14v8h-14z" fill="#ffd426"/></g><g class="f-b" style="--i:3"><path d="M75 34h50v28H75zM83 26h14v8H83zM104 26h14v8h-14z" fill="#c9116f"/></g></svg><b>¡A construir!</b><span>Clic, clac. Pieza a pieza, el robot va tomando forma.</span></button>
+<button style="--c:#ffb3d6;--g:-1.5deg"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M164 78h26v18h-26zM164 98h26v18h-26zM164 118h26v16h-26z" fill="#d81f2a"/><path d="M0 134h200v5H0z" fill="#17181c"/><g class="f-car"><rect x="20" y="66" width="64" height="44" rx="8" fill="#fff"/><path d="M20 98h64v4a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z" fill="#ff9d00"/><rect x="38" y="72" width="34" height="22" rx="4" fill="#2a2c35"/><path d="M46 79v5M62 79v5M48 89h12" stroke="#ffd426" stroke-width="4"/><circle cx="34" cy="118" r="16" fill="#17181c"/><circle cx="34" cy="118" r="8" fill="#0fb5c9"/><circle cx="74" cy="118" r="16" fill="#17181c"/><circle cx="74" cy="118" r="8" fill="#0fb5c9"/></g><path class="f-pum" d="m150 34 7 16 17-6-7 16 16 8-17 5 4 17-14-10-12 13-1-17-17-2 14-10-9-15 17 3z" fill="#ffd426"/></svg><b>¡Dale al play!</b><span>¿Se choca? ¡Pum! Se cambia un bloque y se prueba otra vez.</span></button>
+<button style="--c:#c7f0a6;--g:2deg"><svg viewBox="0 0 200 150" aria-hidden="true"><g class="f-conf" fill="#c9116f"><rect x="24" y="20" width="12" height="8"/><rect x="150" y="34" width="12" height="8" fill="#6d3fc0"/><rect x="46" y="58" width="12" height="8" fill="#0a6fc2"/><rect x="172" y="72" width="12" height="8"/><rect x="120" y="12" width="12" height="8" fill="#ff7a00"/><rect x="70" y="16" width="12" height="8" fill="#d81f2a"/></g><g class="f-dance"><path d="M66 78 40 52M134 78l26-26" stroke="#c9116f" stroke-width="12" stroke-linecap="round"/><rect x="66" y="48" width="68" height="56" rx="10" fill="#fff"/><path d="M66 92h68v4a8 8 0 0 1-8 8H74a8 8 0 0 1-8-8z" fill="#ff9d00"/><rect x="78" y="55" width="44" height="32" rx="5" fill="#2a2c35"/><path d="M89 63v6M111 63v6M88 76q12 10 24 0" stroke="#ffd426" stroke-width="5" fill="none"/><path d="M84 104v28M116 104v28" stroke="#0a6fc2" stroke-width="14" stroke-linecap="round"/></g></svg><b>¡Tachán!</b><span>Espectáculo final: enseñan el robot a la familia y chocan los cinco.</span></button>
+</div></div></section>
+
+<section class="band price" id="precios"><div class="in"><h2>Precios con el material incluido</h2><div class="cols">
+<div><h3>SPIKE Essential, 60 minutos</h3><p class="big">30 €<small> por clase</small></p><p>Para un alumno.</p><p class="two"><strong>20 €</strong> cada uno si son dos</p></div>
+<div><h3>SPIKE Prime, 90 minutos</h3><p class="big">50 €<small> por clase</small></p><p>Para un alumno.</p><p class="two"><strong>35 €</strong> cada uno si son dos</p></div></div>
+<div class="where"><div><h3>En mi casa</h3><strong>Sin suplemento</strong><p>Todo está preparado al llegar.</p></div><div><h3>En tu casa</h3><strong>+6 € por visita</strong><p>Llevo las cajas. Se paga una sola vez, sean uno o dos alumnos.</p></div></div></div></section>
+
+<section class="band faq" id="dudas"><div class="in"><h2>Dudas frecuentes</h2><div>
+<details open><summary>¿Hay que comprar la caja de LEGO?</summary><p>No. Las cajas las pongo yo, también cuando la clase es en tu casa, y me las llevo al terminar.</p></details>
+<details><summary>¿Hace falta saber programar?</summary><p>No. Se puede empezar desde cero con las dos cajas, y quien ya sabe recibe retos más difíciles.</p></details>
+<details><summary>Mi hijo o hija tiene 9 o 10 años. ¿Qué caja elijo?</summary><p>Si nunca ha programado y le gustan las historias, Essential. Si ya ha usado Scratch o monta sets grandes sin ayuda, Prime. Cuéntalo en el mensaje y lo vemos.</p></details>
+<details><summary>¿Pueden venir dos hermanos o dos amigos?</summary><p>Sí, dos es el máximo. Lo ideal es que tengan edades parecidas para compartir caja y retos.</p></details>
+<details><summary>¿Qué hace falta si la clase es en mi casa?</summary><p>Una mesa despejada, un enchufe cerca y algo de suelo libre para que el robot se mueva.</p></details>
+<details><summary>¿Cuándo son las clases?</summary><p>El día y la hora se acuerdan antes de la primera clase. Indica en el formulario qué días te vienen bien.</p></details></div></div></section>
+
+<section class="band join" id="plaza"><div class="in"><div class="txt"><h2>Pide tu clase</h2><p>Rellena los datos y envíame el mensaje por WhatsApp. Aquí no se guarda nada.</p><p id="contact"></p></div>
+<form id="f"><label>Tu nombre<input id="nombre" required autocomplete="name"></label>
+<label>Edad o edades<input id="edades" required placeholder="8, o 8 y 10"></label>
+<label>Caja<select id="grupo"><option>SPIKE Essential</option><option>SPIKE Prime</option></select></label>
+<label>Alumnos<select id="alumnos"><option value="1">Uno</option><option value="2">Dos</option></select></label>
+<label>Lugar<select id="lugar"><option value="mia">Donde se dan las clases</option><option value="tuya">A domicilio (+6 €)</option></select></label>
+<label id="zl" hidden>Tu barrio o código postal<input id="zona"></label>
+<p class="w" id="total" role="status"></p>
+<label class="w">Días y horas que te vienen bien<input id="dias" placeholder="Martes o jueves por la tarde"></label>
+<label class="w">¿Algo que debamos saber?<textarea id="nota" rows="3"></textarea></label>
+<button class="btn w">Preparar mensaje</button>
+<div class="w" id="res" hidden><p id="out"></p><div class="cta" style="margin-top:12px"><button type="button" class="btn" id="copy">Copiar mensaje</button><a class="btn" id="wa" hidden>Abrir en WhatsApp</a></div><p id="st" role="status"></p></div></form></div></section>
+</main>
+<footer><div class="in"><span>Robótica Manresa. Clases particulares de robótica</span><span>LEGO® y SPIKE™ son marcas de LEGO Group, que no patrocina ni avala estas clases.</span></div></footer>
+<script>{
+// Datos de contacto: rellenar aquí. Teléfono con prefijo y sin espacios, por ejemplo "34600000000".
+const TELEFONO='34623955828', CORREO='';
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const brick=(x,y,n,c,d)=>`<g transform="translate(${x} ${y})">${Array.from({length:n},(_,i)=>`<rect x="${i*24+5}" y="-6" width="14" height="7" rx="2" fill="${c}"/>`).join('')}<rect width="${n*24}" height="28" rx="2" fill="${c}"/><rect y="21" width="${n*24}" height="7" rx="2" fill="${d}"/></g>`;
+const R=['#d81f2a','#a3131c'],B=['#0fb5c9','#0a8595'],W=['#fff','#ccd1da'],P=['#c9116f','#930a50'],G=['#6d3fc0','#4d2a8c'];
+$('bricks').innerHTML=[[640,264,4,R],[640,236,2,W],[688,236,2,B],[640,208,4,P],[640,180,2,B],[688,180,2,R],[640,152,3,W],[790,264,3,G],[802,236,2,W],[60,264,4,G],[84,236,2,R],[-60,264,3,B],[900,264,4,B]].map(([x,y,n,c])=>brick(x,y,n,...c)).join('');
+$('far').innerHTML=[[-140,5],[20,7],[180,3],[330,6],[470,4],[760,7],[930,6],[1060,3]].map(([x,h])=>Array.from({length:h},(_,i)=>brick(x,264-i*28,4,'#f2b400','#e0a200')).join('')).join('');
+const smile=['.....','.#.#.','.....','#...#','.###.'],flat=['.....','.#.#.','.....','.###.','.....'];
+const face=f=>$('mx').innerHTML=f.map((r,y)=>[...r].map((c,x)=>`<rect x="${60+x*12.5}" y="${132+y*11.5}" width="10" height="9" rx="2" fill="${c=='#'?'#ffd426':'#454854'}"/>`).join('')).join('');
+const li=[...$('prog').children],on=i=>li.forEach((e,j)=>e.classList.toggle('on',i==j));
+const wh=[...document.querySelectorAll('.wh>g')];
+const put=x=>{$('bot').setAttribute('transform',`translate(${x} 0)`);wh.forEach(w=>w.setAttribute('transform',`rotate(${(x-190)*1.5})`));const a=x+216;$('rl').setAttribute('d',`M${a} 193H634`);$('rt').setAttribute('x',(a+640)/2);$('rt').textContent=Math.round((640-x-210)/5)+' cm'};
+put(190);face(flat);
+const wait=t=>new Promise(r=>setTimeout(r,still?0:t));
+$('run').onclick=async()=>{const b=$('run');b.disabled=true;put(190);face(flat);on(0);await wait(500);on(1);await wait(500);on(2);
+ if(still)put(380);else await new Promise(r=>{const t0=performance.now(),step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/2400));put(190+190*k);k<1?requestAnimationFrame(step):r()};requestAnimationFrame(step)});
+ on(3);await wait(600);on(4);face(smile);await wait(1200);on(-1);b.disabled=false;b.textContent='Repetir'};
+// noria
+const C=['#ffd426','#ff6cb3','#fff','#ffd426','#ff6cb3','#fff'];
+$('noria').innerHTML=`<path d="M-62 150 0 0 62 150" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/><g class="wheel"><circle r="108" fill="none" stroke="#ffd426" stroke-width="9"/><circle r="66" fill="none" stroke="#ffd426" stroke-width="5"/>${C.map((c,i)=>{const a=i*Math.PI/3,x=108*Math.cos(a),y=108*Math.sin(a);return`<path d="M0 0 ${x} ${y}" stroke="#ffd426" stroke-width="7"/>`}).join('')}${C.map((c,i)=>{const a=i*Math.PI/3,x=108*Math.cos(a),y=108*Math.sin(a);return`<g transform="translate(${x} ${y})"><g class="cab"><circle cy="8" r="9" fill="#ffd426" stroke="#17181c" stroke-width="1.5"/><path d="M-3 7h.1M3 7h.1" stroke="#17181c" stroke-width="3" stroke-linecap="round"/><path d="M-3 11q3 3 6 0" fill="none" stroke="#17181c" stroke-width="1.5"/><rect x="-22" y="17" width="44" height="21" rx="4" fill="${c}"/><rect x="-22" y="32" width="44" height="6" rx="3" fill="#17181c" opacity=".25"/><path d="M-19 18V0H19V18" fill="none" stroke="#fff" stroke-width="3"/></g></g>`}).join('')}</g><circle r="17" fill="#17181c"/><circle r="7" fill="#ffd426"/><rect x="-100" y="146" width="200" height="16" rx="4" fill="#17181c"/><rect x="-34" y="104" width="68" height="42" rx="7" fill="#fff"/><rect x="-34" y="134" width="68" height="12" rx="5" fill="#ff9d00"/><circle cy="119" r="7" fill="#17181c"/>`;
+// robot que obedece
+const caras={hola:['.....','.#.#.','.....','#...#','.###.'],baila:['.....','##.##','.....','.###.','.###.'],saluda:['.#.#.','.#.#.','.....','#####','.###.'],salta:['.#.#.','.....','..#..','.#.#.','..#..'],quiere:['.#.#.','#####','#####','.###.','..#..']};
+const frases={baila:'¡Mira cómo bailo!',saluda:'¡Hola! ¿Jugamos?',salta:'¡Yupiii!',quiere:'¡Muac! Te quiero'};
+const cara=k=>$('cara').innerHTML=caras[k].map((f,y)=>[...f].map((c,x)=>`<rect x="${74+x*15}" y="${61+y*10.8}" width="12" height="9" rx="2" fill="${c=='#'?(k=='quiere'?'#ff6cb3':'#ffd426'):'#454854'}"/>`).join('')).join('');
+cara('hola');let fin;
+$('blocks').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;clearTimeout(fin);$('amigo').setAttribute('class','');void $('amigo').getBoundingClientRect();$('amigo').setAttribute('class',a);cara(a);$('dice').textContent=frases[a];fin=setTimeout(()=>{$('amigo').setAttribute('class','');cara('hola')},2600)});
+// momentos de la clase
+$('fun').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||still)return;b.classList.remove('up');void b.offsetWidth;b.classList.add('up');
+ ['#ffd426','#c9116f','#0fb5c9','#fff','#d81f2a','#ff7a00'].concat(['#ffd426','#0a6fc2','#ff6cb3','#fff','#c9116f','#0fb5c9']).forEach((c,i)=>{const p=document.createElement('i'),a=i*Math.PI/6;p.className='pz';p.style.background=c;b.append(p);p.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*130}px,${Math.sin(a)*110-40}px) rotate(300deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*150}px,${Math.sin(a)*110+70}px) rotate(520deg)`,opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>p.remove()})});
+// formulario
+$('contact').innerHTML=TELEFONO?`Teléfono y WhatsApp:<br><a href="tel:+${TELEFONO}">${TELEFONO.slice(2).replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4')}</a>`:'';
+$('edades').addEventListener('change',e=>{if(e.target.value.match(/\d+/))$('grupo').value=+e.target.value.match(/\d+/)[0]>=10?'SPIKE Prime':'SPIKE Essential';precio()});
+document.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{$('grupo').value=a.dataset.g;precio()}));
+const T={'SPIKE Essential':[30,40],'SPIKE Prime':[50,70]},CASA=6;
+function precio(){const dos=$('alumnos').value=='2',casa=$('lugar').value=='tuya';$('zl').hidden=!casa;const n=T[$('grupo').value][+dos]+(casa?CASA:0);$('total').innerHTML=`Precio por clase: <b>${n} €</b>${dos?' en total por los dos':''}`;return n}
+['grupo','alumnos','lugar'].forEach(i=>$(i).addEventListener('change',precio));precio();
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim(),g=v('grupo');
+ const dos=v('alumnos')=='2',casa=v('lugar')=='tuya',m=`Hola, soy ${v('nombre')}. Me interesan las clases de robótica con ${g} para ${dos?'dos alumnos':'un alumno o alumna'} (edad: ${v('edades')}), ${casa?'en mi casa'+(v('zona')?', zona '+v('zona'):''):'en tu casa'}.\nPrecio por clase según la web: ${precio()} €.${v('dias')?'\nNos viene bien: '+v('dias')+'.':''}${v('nota')?'\n'+v('nota'):''}`;
+ $('out').textContent=m;$('res').hidden=false;$('st').textContent='';if(TELEFONO){$('wa').hidden=false;$('wa').href='https://wa.me/'+TELEFONO+'?text='+encodeURIComponent(m)}});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('st').textContent='Mensaje copiado.'}catch{$('st').textContent='No se ha podido copiar. Selecciona el texto y cópialo a mano.'}};
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
