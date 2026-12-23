@@ -193,8 +193,7 @@ footer{background:#fbe3d8;color:#453f4f;font-size:15px;padding:32px max(5vw,16px
 <section class="band opi" id="opinions"><div class="in"><div><h2>Què en diuen els alumnes</h2><p class="lead" id="mitjana"></p><div class="ops" id="ops"></div></div>
 <form id="fo"><h3 class="w">Ja has fet classe? Explica'm com ha anat!</h3>
 <fieldset class="w tria"><legend>Quantes estrelles hi poses?</legend><div><label><input type="radio" name="estrelles" id="st1" value="1" required><span class="sr">1 estrella</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st2" value="2" required><span class="sr">2 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st3" value="3" required><span class="sr">3 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st4" value="4" required><span class="sr">4 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st5" value="5" required><span class="sr">5 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label></div></fieldset>
-<label>Nom, sense cognoms<input id="onom" required maxlength="30"></label>
-<label>Caixa<select id="ocaixa"><option>SPIKE Essential</option><option>SPIKE Prime</option></select></label>
+<label class="w">Nom, sense cognoms<input id="onom" required maxlength="30"></label>
 <label class="w">La teva opinió<textarea id="otext" rows="3" required maxlength="300"></textarea></label>
 <label class="w ok"><input type="checkbox" id="ook" required><span>Soc l'alumne major d'edat, o el pare, la mare o el tutor, i accepto que es publiqui amb aquest nom.</span></label>
 <input id="omiel" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -355,11 +354,11 @@ $('mapa').addEventListener('click',e=>{const n=e.target.dataset.t;if(!n)return;p
  $('poble').innerHTML=`<h3>${n}${k?', a '+num(k)+' km':''}</h3><p>${t===null?'Encara no hi arribo, però us espero amb moltes ganes a casa meva!':`Sí que hi vinc! El transport són ${t} € per visita`}</p>`});
 $('triar').addEventListener('click',()=>{const lluny=transport(poble)===null;$('lugar').value=lluny?'meva':'teva';if(!lluny)$('municipi').value=poble;preu()});
 // Opinions publicades. Només opinions reals, amb permís. Exemple de format:
-// {nom:'Nom',estrelles:5,caixa:'SPIKE Essential',text:'...'}
+// {nom:'Nom',estrelles:5,text:'...'}
 const OPINIONS=[];
 const estrelles=n=>`<div class="est" role="img" aria-label="${n} de 5 estrelles">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=Math.round(n)?'ple':''}">${document.querySelector('.tria svg').innerHTML}</svg>`).join('')}</div>`;
 if(OPINIONS.length){const m=OPINIONS.reduce((a,o)=>a+o.estrelles,0)/OPINIONS.length;$('mitjana').textContent=`${m.toFixed(1).replace('.',',')} de 5, amb ${OPINIONS.length} ${OPINIONS.length==1?'opinió':'opinions'}.`;
- OPINIONS.forEach(o=>{const a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('b');a.innerHTML=estrelles(o.estrelles);p.textContent=o.text;b.textContent=o.nom+', '+o.caixa;a.append(p,b);$('ops').append(a)})}
+ OPINIONS.forEach(o=>{const a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('b');a.innerHTML=estrelles(o.estrelles);p.textContent=o.text;b.textContent=o.nom;a.append(p,b);$('ops').append(a)})}
 else $('ops').innerHTML=`<article>${estrelles(0)}<p><b>Aquí hi aniran les vostres opinions!</b></p><p>Si ja has fet classe, t'animes a deixar la primera?</p></article>`;
 // enviament
 const envia=async(dades,assumpte)=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000),
@@ -367,7 +366,7 @@ const envia=async(dades,assumpte)=>{try{const c=new AbortController(),t=setTimeo
   clearTimeout(t);return q.ok&&String((await q.json()).success)=='true'}catch{return false}};
 $('fo').addEventListener('submit',async e=>{
  e.preventDefault();if($('omiel').value)return;
- const d={'Estrelles':document.querySelector('[name=estrelles]:checked').value+' de 5','Nom':$('onom').value.trim(),'Caixa':$('ocaixa').value,'Opinió':$('otext').value.trim(),'Permís per publicar':'Sí'},b=$('oenvia');
+ const d={'Estrelles':document.querySelector('[name=estrelles]:checked').value+' de 5','Nom':$('onom').value.trim(),'Opinió':$('otext').value.trim(),'Permís per publicar':'Sí'},b=$('oenvia');
  b.disabled=true;b.textContent='Enviant…';const ok=await envia(d,'opinió classe lego');b.disabled=false;b.textContent='Enviar opinió';
  if(ok){$('fo').reset();$('oout').textContent='Moltes gràcies! M\'ha arribat la teva opinió i la publicaré ben aviat'}
  else{$('oout').textContent="Ui, no s'ha pogut enviar! Torna-ho a provar o envia-me-la per WhatsApp";$('owa').href='https://wa.me/'+TELEFONO+'?text='+encodeURIComponent('Hola! Et deixo la meva opinió de les classes.\n'+Object.entries(d).map(x=>x.join(': ')).join('\n'))}
