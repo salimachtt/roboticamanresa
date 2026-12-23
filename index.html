@@ -105,6 +105,12 @@ main>.band::before,.g::before,footer::before{content:"";position:absolute;left:0
 .big small{margin-left:8px;font-size:22px;letter-spacing:0;font-weight:700}
 .price .lego .two strong{color:inherit}.price .cols{margin-top:48px!important}
 
+.prim{margin-top:22px;font-size:18px}.prim button{border:0;background:none;padding:12px 0;font:inherit;font-weight:700;color:var(--pink);text-decoration:underline;cursor:pointer}
+#promo{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;border:0;border-radius:24px;background:#ffd426;color:#453f4f;padding:26px 26px 22px;text-align:center;box-shadow:0 10px 0 #0003}#promo::backdrop{background:#453f4f80}#promo[open]{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.8);opacity:0}}#promo h2{font-size:32px;line-height:1.1;margin:8px 0 10px}#promo .regal{width:150px;display:block;margin:0 auto}#promo .codi{font:700 36px/1 Fredoka,Rubik,sans-serif;letter-spacing:2px;background:#fff;border:3px dashed #eea78c;border-radius:14px;padding:16px;margin:14px 0 20px}#promo .btn{width:100%}#promo .leg{margin-top:14px;color:#453f4f}.tanca{position:absolute;top:10px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;padding:13px}.tanca svg{display:block}
+#cmsg{margin-top:-6px;font-size:16px;font-weight:500}
+.opi{background:#f8d5c7;color:#453f4f}.opi .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px;align-items:start}.ops{display:grid;gap:14px;margin-top:22px}.ops article{background:#fff;border-radius:16px;padding:20px 22px}.ops p{margin:8px 0 10px}.ops b{font-weight:700}.est{display:flex;gap:4px}.est svg,.tria svg{fill:#fff;stroke:#453f4f;stroke-width:1.600;stroke-linejoin:round}.est svg{width:26px;height:26px}.est .ple{fill:#ffd426}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tria{border:0;padding:0;margin:0;font-weight:500}.tria div{display:flex;gap:4px;margin-top:6px}.tria label{position:relative;cursor:pointer;border-radius:10px}.tria input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}.tria svg{display:block;width:48px;height:48px;padding:3px;transition:transform .15s}.tria label:hover svg{transform:scale(1.12)}.tria label:has(:checked) svg,.tria label:has(~label :checked) svg{fill:#ffd426}.tria label:has(:focus-visible){outline:3px solid var(--pink)}
+.ok{display:flex;gap:12px;align-items:flex-start;font-weight:400}.ok input{width:24px;height:24px;min-height:0;margin:0;flex:none;accent-color:#a24e32}#oout{background:#fff3b8;border-radius:8px;padding:14px 16px}@media(max-width:820px){.opi .in{grid-template-columns:minmax(0,1fr)}}
 .faq{background:#fff3b8}
 .faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
 details{background:var(--card);border-radius:14px;margin-bottom:12px;padding:0 20px}summary{min-height:56px;padding:14px 0;font-weight:600;font-size:20px;cursor:pointer}details p{padding:0 0 20px;color:var(--soft)}
@@ -120,13 +126,13 @@ input,select,textarea{display:block;width:100%;margin-top:6px;min-height:48px;pa
 footer{background:#fbe3d8;color:#453f4f;font-size:15px;padding:32px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
 [hidden]{display:none!important}
 @media(max-width:820px){.top,.duo,.faq .in,.join .in{grid-template-columns:minmax(0,1fr)}.prog{justify-self:start;max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.prog button{font-size:17px;padding:8px 12px}}
-@media(max-width:820px){nav a:last-child{display:none}}@media(max-width:1000px){.fun{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)!important}.fun{gap:18px 12px}.fun button{padding:12px 12px 18px;font-size:16px}.fun b{font-size:21px}.gal{gap:28px 14px}.gal h3{font-size:18px}.where{grid-template-columns:minmax(0,1fr)}.g .play{padding:12px;gap:10px}.blocks button{padding:8px 12px;font-size:17px}nav a{font-size:15px}nav{gap:0 11px}nav b{width:100%}nav a:last-child{display:none}.price .cols,form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){nav a:last-child{display:none}}@media(max-width:1000px){.fun{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.gal{grid-template-columns:minmax(0,1fr)!important}.fun{gap:18px 12px}.fun button{padding:12px 12px 18px;font-size:16px}.fun b{font-size:21px}.gal{gap:28px 14px}.gal h3{font-size:18px}.where{grid-template-columns:minmax(0,1fr)}.g .play{padding:12px;gap:10px}.blocks button{padding:8px 12px;font-size:17px}nav a{font-size:15px}nav{gap:0 11px}nav b{width:100%}nav a:last-child,nav a[href="#opinions"]{display:none}.price .cols,form{grid-template-columns:minmax(0,1fr)}}
 @keyframes spin{to{rotate:360deg}}@keyframes via{to{stroke-dashoffset:-50}}
 .rod{animation:spin 2s linear infinite}.via{stroke-dashoffset:0;animation:via 1s linear infinite}
-@media(prefers-reduced-motion:reduce){.rod,.via,.bot,.nen,.gal *,#amigo *,.fun *,.peek,.eq,.nota{animation:none!important}.saluda #bd{transform:rotate(-150deg)}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){#promo,.rod,.via,.bot,.nen,.gal *,#amigo *,.fun *,.peek,.eq,.nota{animation:none!important}.saluda #bd{transform:rotate(-150deg)}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="hero"><div class="in">
-<nav><b>Robòtica Manresa</b><a href="#clases">Classes</a><a href="#robots">Robots</a><a href="#clase">La classe</a><a href="#precios">Preus</a><a href="#dudas">Dubtes</a><a href="#plaza">Demanar classe</a></nav>
+<nav><b>Robòtica Manresa</b><a href="#clases">Classes</a><a href="#robots">Robots</a><a href="#clase">La classe</a><a href="#precios">Preus</a><a href="#opinions">Opinions</a><a href="#dudas">Dubtes</a><a href="#plaza">Demanar classe</a></nav>
 <div class="top"><div><h1>Classes particulars de robòtica amb LEGO</h1>
 <p>Per a un o dos alumnes, a Manresa i rodalia, a casa meva o a casa teva. Jo porto les caixes; ells construeixen el robot i li donen vida.</p>
 <div class="cta"><a class="btn" href="#plaza">Demanar classe</a><button class="btn alt" id="run">Que comenci la festa!</button></div></div>
@@ -178,8 +184,19 @@ footer{background:#fbe3d8;color:#453f4f;font-size:15px;padding:32px max(5vw,16px
 <section class="band price" id="precios"><div class="in"><h2>Preus amb el material inclòs</h2><div class="cols">
 <div class="lego" style="--c:#a7d4e4;--t:#453f4f"><h3>SPIKE Essential, 60 minuts</h3><p class="big">20 €<small> per classe</small></p><p>Per a un alumne.</p><p class="two"><strong>15 €</strong> cadascun si són dos</p></div>
 <div class="lego" style="--c:#eea78c"><h3>SPIKE Prime, 90 minuts</h3><p class="big">30 €<small> per classe</small></p><p>Per a un alumne.</p><p class="two"><strong>25 €</strong> cadascun si són dos</p></div></div>
-<div class="where"><div><h3>A casa meva</h3><strong>Sense suplement</strong><p>Quan arribeu, ja ho tinc tot a punt.</p></div><div><h3>A casa teva</h3><strong>+6 € per visita</strong><p>A Manresa, Santpedor, Callús, Sant Fruitós, Sant Joan de Vilatorrada i El Pont de Vilomara. Porto jo les caixes i es paga un sol cop, siguin un o dos alumnes.</p></div></div></div><svg class="peek" style="right:14%" viewBox="0 0 88 76" aria-hidden="true"><path d="M12 2h22v14H12zM54 2h22v14H54z" fill="#eea78c"/><rect y="12" width="88" height="64" rx="10" fill="#eea78c"/><circle cx="29" cy="38" r="11" fill="#fff"/><circle cx="59" cy="38" r="11" fill="#fff"/><circle cx="31" cy="40" r="5.5" fill="#453f4f"/><circle cx="61" cy="40" r="5.5" fill="#453f4f"/><path d="M34 56q10 9 20 0" fill="none" stroke="#453f4f" stroke-width="4" stroke-linecap="round"/></svg></section>
+<div class="where"><div><h3>A casa meva</h3><strong>Sense suplement</strong><p>Quan arribeu, ja ho tinc tot a punt.</p></div><div><h3>A casa teva</h3><strong>+6 € per visita</strong><p>A Manresa, Santpedor, Callús, Sant Fruitós, Sant Joan de Vilatorrada i El Pont de Vilomara. Porto jo les caixes i es paga un sol cop, siguin un o dos alumnes.</p></div></div><p class="prim">Primera classe? <button id="pobre">Tens un 20 % de descompte</button></p></div><svg class="peek" style="right:14%" viewBox="0 0 88 76" aria-hidden="true"><path d="M12 2h22v14H12zM54 2h22v14H54z" fill="#eea78c"/><rect y="12" width="88" height="64" rx="10" fill="#eea78c"/><circle cx="29" cy="38" r="11" fill="#fff"/><circle cx="59" cy="38" r="11" fill="#fff"/><circle cx="31" cy="40" r="5.5" fill="#453f4f"/><circle cx="61" cy="40" r="5.5" fill="#453f4f"/><path d="M34 56q10 9 20 0" fill="none" stroke="#453f4f" stroke-width="4" stroke-linecap="round"/></svg></section>
 
+<section class="band opi" id="opinions"><div class="in"><div><h2>Què en diuen els alumnes</h2><p class="lead" id="mitjana"></p><div class="ops" id="ops"></div></div>
+<form id="fo"><h3 class="w">Ja has fet classe? Explica com ha anat</h3>
+<fieldset class="w tria"><legend>Quantes estrelles hi poses?</legend><div><label><input type="radio" name="estrelles" id="st1" value="1" required><span class="sr">1 estrella</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st2" value="2" required><span class="sr">2 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st3" value="3" required><span class="sr">3 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st4" value="4" required><span class="sr">4 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label><label><input type="radio" name="estrelles" id="st5" value="5" required><span class="sr">5 estrelles</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg></label></div></fieldset>
+<label>Nom, sense cognoms<input id="onom" required maxlength="30"></label>
+<label>Caixa<select id="ocaixa"><option>SPIKE Essential</option><option>SPIKE Prime</option></select></label>
+<label class="w">La teva opinió<textarea id="otext" rows="3" required maxlength="300"></textarea></label>
+<label class="w ok"><input type="checkbox" id="ook" required><span>Soc l'alumne major d'edat, o el pare, la mare o el tutor, i accepto que es publiqui amb aquest nom.</span></label>
+<input id="omiel" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button class="btn w" id="oenvia">Enviar opinió</button>
+<p class="w" id="oout" role="status" hidden></p><a class="btn w" id="owa" hidden>Enviar per WhatsApp</a>
+<p class="w leg">Llegeixo cada opinió abans de publicar-la. S'envia per correu amb el servei FormSubmit, que en guarda una còpia 30 dies.</p></form></div></section>
 <section class="band zona" id="mapa-zona"><div class="in"><div><h2>On faig les classes</h2><p class="lead">Soc de Manresa i em desplaço als pobles del voltant. Toca el teu poble al mapa per veure si hi arribo.</p>
 <ul class="zones"><li><i class="z0"></i>Manresa<b>+6 €</b></li><li><i class="z2"></i>Pobles on vinc<b>+6 €</b></li><li><i class="z4"></i>Altres pobles<b>No hi arribo</b></li></ul>
 <div id="poble" role="status"><h3>Manresa</h3><p>Transport a casa teva: +6 € per visita.</p></div>
@@ -204,6 +221,8 @@ footer{background:#fbe3d8;color:#453f4f;font-size:15px;padding:32px max(5vw,16px
 <label class="w">On vols fer la classe?<select id="lugar"><option value="meva">Venim nosaltres a Manresa</option><option value="teva">A casa nostra (transport a part)</option></select></label>
 <label class="w" id="zl" hidden>El teu poble<select id="municipi"></select></label>
 <p class="w" id="total" role="status"></p>
+<label class="w">Codi de descompte (opcional)<input id="codi" autocomplete="off" autocapitalize="characters" maxlength="20"></label>
+<p class="w" id="cmsg" role="status" hidden></p>
 <label class="w">Dies i hores que et van bé<input id="dias" placeholder="Dimarts o dijous a la tarda"></label>
 <label class="w">Vols explicar-me alguna cosa més?<textarea id="nota" rows="3"></textarea></label>
 <input id="miel" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -211,6 +230,10 @@ footer{background:#fbe3d8;color:#453f4f;font-size:15px;padding:32px max(5vw,16px
 <div class="w" id="res" role="status" hidden><p id="out"></p><a class="btn" id="wa" style="margin-top:12px" hidden>Enviar per WhatsApp</a></div>
 <p class="w leg">Les dades només es fan servir per respondre't. S'envien per correu amb el servei FormSubmit, que en guarda una còpia 30 dies.</p></form></div></section>
 </main>
+<dialog id="promo" aria-labelledby="pt"><button class="tanca" id="ptanca" aria-label="Tancar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+<svg class="regal" viewBox="0 0 160 110" aria-hidden="true"><path d="M46 14h16v8H46zM98 14h16v8H98zM72 14h16v8H72z" fill="#eea78c"/><rect x="34" y="20" width="92" height="24" rx="6" fill="#eea78c"/><rect x="42" y="44" width="76" height="56" rx="8" fill="#fff"/><path d="M72 20h16v80H72z" fill="#a7d4e4"/><path d="M54 64v7M106 64v7" stroke="#453f4f" stroke-width="6" stroke-linecap="round"/></svg>
+<h2 id="pt">20 % menys a la primera classe</h2><p>Fes servir aquest codi quan demanis la classe:</p><p class="codi">ROBOT20</p>
+<button class="btn" id="pusa">Fer servir el codi</button><p class="leg">Només per a la primera classe de cada alumne. El transport no té descompte.</p></dialog>
 <footer><div class="in"><span>Robòtica Manresa. Classes particulars de robòtica</span><span>LEGO® i SPIKE™ són marques de LEGO Group, que no patrocina ni avala aquestes classes. Límits municipals: IGN, CC BY 4.0. Coordenades: Generalitat de Catalunya.</span></div></footer>
 <script>{
 // Dades de contacte. El formulari s'envia a CORREO.
@@ -299,15 +322,25 @@ const POBLES={"Manresa":0,"Sant Joan de Vilatorrada":3.1,"El Pont de Vilomara i 
 const PREUS={'SPIKE Essential':[20,30],'SPIKE Prime':[30,50]},SERVEI=['Manresa','Sant Joan de Vilatorrada','El Pont de Vilomara i Rocafort','Sant Fruitós de Bages','Santpedor','Callús'],num=k=>String(k).replace('.',',');
 const transport=n=>SERVEI.includes(n)?6:null;
 $('municipi').innerHTML='<option value="">Tria el poble</option>'+[...SERVEI].sort((a,b)=>a.localeCompare(b,'ca')).map(n=>`<option value="${n}">${n}${n=='Manresa'?'':' ('+num(POBLES[n])+' km)'}</option>`).join('')+'<option value="altre">Un altre poble</option>';
+// Descompte de la primera classe: s'aplica a la classe, no al transport
+const num2=n=>String(n).replace('.',',');
+const CODI='ROBOT20',DESC=.2;
 function preu(){
- const dos=$('alumnos').value=='2',casa=$('lugar').value=='teva',n=$('municipi').value,base=PREUS[$('grupo').value][+dos];
+ const cd=$('codi').value.trim().toUpperCase(),val=cd==CODI;
+ $('cmsg').hidden=!cd;$('cmsg').textContent=val?'Codi correcte: 20 % menys a la primera classe.':'Aquest codi no és vàlid.';
+ const dos=$('alumnos').value=='2',casa=$('lugar').value=='teva',n=$('municipi').value,ple=PREUS[$('grupo').value][+dos],base=val?Math.round(ple*(1-DESC)*100)/100:ple;
  $('zl').hidden=!casa;$('municipi').required=casa;
  const t=casa&&n?transport(n):0,lluny=casa&&n&&t===null;
  $('enviar').disabled=lluny;$('total').className='w'+(lluny?' no':'');$('res').hidden=true;
- $('total').innerHTML=lluny?'Ho sento, de moment no hi arribo. Si vols, podeu venir a fer la classe a casa meva.':`Preu per classe: <b>${base+t} €</b>${dos?' en total pels dos':''}${casa?n?` (${t} € de transport inclosos)`:'. Tria el poble per sumar el transport':''}`;
- return lluny?null:{total:base+t,t};
+ $('total').innerHTML=lluny?'Ho sento, de moment no hi arribo. Si vols, podeu venir a fer la classe a casa meva.':`${val?'Preu de la primera classe':'Preu per classe'}: <b>${num2(base+t)} €</b>${dos?' en total pels dos':''}${casa?n?` (${t} € de transport inclosos)`:'. Tria el poble per sumar el transport':''}`;
+ return lluny?null:{total:num2(base+t),t,codi:val?CODI+' (20 % a la primera classe)':cd?cd+' (no vàlid)':'-',val};
 }
-['grupo','alumnos','lugar','municipi'].forEach(i=>$(i).addEventListener('change',preu));preu();
+['grupo','alumnos','lugar','municipi'].forEach(i=>$(i).addEventListener('change',preu));$('codi').addEventListener('input',preu);preu();
+// finestra del descompte: surt sola un cop per navegador
+{const d=$('promo'),vist=()=>{try{return localStorage.getItem('promo20')}catch{return null}},obre=()=>{if(!d.open)d.showModal();try{localStorage.setItem('promo20','1')}catch{}};
+$('pobre').onclick=obre;$('ptanca').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target==d){const q=d.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)d.close()}});
+$('pusa').onclick=()=>{d.close();$('codi').value=CODI;preu();$('plaza').scrollIntoView({behavior:still?'auto':'smooth'});$('nombre').focus({preventScroll:true})};
+if(!vist())setTimeout(()=>{if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))obre()},5000)}
 $('edades').addEventListener('change',e=>{const m=e.target.value.match(/\d+/);if(m)$('grupo').value=+m[0]>=10?'SPIKE Prime':'SPIKE Essential';preu()});
 document.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{$('grupo').value=a.dataset.g;preu()}));
 // mapa
@@ -316,14 +349,28 @@ $('mapa').addEventListener('click',e=>{const n=e.target.dataset.t;if(!n)return;p
  document.querySelectorAll('#mapa .sel').forEach(x=>x.classList.remove('sel'));e.target.classList.add('sel');e.target.parentNode.insertBefore(e.target,$('mapa').querySelector('g'));
  $('poble').innerHTML=`<h3>${n}${k?', a '+num(k)+' km':''}</h3><p>${t===null?'De moment no hi arribo, però podeu venir a casa meva.':`Transport a casa teva: +${t} € per visita.`}</p>`});
 $('triar').addEventListener('click',()=>{const lluny=transport(poble)===null;$('lugar').value=lluny?'meva':'teva';if(!lluny)$('municipi').value=poble;preu()});
+// Opinions publicades. Només opinions reals, amb permís. Exemple de format:
+// {nom:'Nom',estrelles:5,caixa:'SPIKE Essential',text:'...'}
+const OPINIONS=[];
+const estrelles=n=>`<div class="est" role="img" aria-label="${n} de 5 estrelles">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=Math.round(n)?'ple':''}">${document.querySelector('.tria svg').innerHTML}</svg>`).join('')}</div>`;
+if(OPINIONS.length){const m=OPINIONS.reduce((a,o)=>a+o.estrelles,0)/OPINIONS.length;$('mitjana').textContent=`${m.toFixed(1).replace('.',',')} de 5, amb ${OPINIONS.length} ${OPINIONS.length==1?'opinió':'opinions'}.`;
+ OPINIONS.forEach(o=>{const a=document.createElement('article'),p=document.createElement('p'),b=document.createElement('b');a.innerHTML=estrelles(o.estrelles);p.textContent=o.text;b.textContent=o.nom+', '+o.caixa;a.append(p,b);$('ops').append(a)})}
+else $('ops').innerHTML=`<article>${estrelles(0)}<p><b>Encara no hi ha cap opinió.</b></p><p>Si ja has fet classe, la teva pot ser la primera.</p></article>`;
 // enviament
+const envia=async(dades,assumpte)=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000),
+  q=await fetch('https://formsubmit.co/ajax/'+CORREO,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...dades,_subject:assumpte,_template:'table'})});
+  clearTimeout(t);return q.ok&&String((await q.json()).success)=='true'}catch{return false}};
+$('fo').addEventListener('submit',async e=>{
+ e.preventDefault();if($('omiel').value)return;
+ const d={'Estrelles':document.querySelector('[name=estrelles]:checked').value+' de 5','Nom':$('onom').value.trim(),'Caixa':$('ocaixa').value,'Opinió':$('otext').value.trim(),'Permís per publicar':'Sí'},b=$('oenvia');
+ b.disabled=true;b.textContent='Enviant…';const ok=await envia(d,'opinió classe lego');b.disabled=false;b.textContent='Enviar opinió';
+ if(ok){$('fo').reset();$('oout').textContent='Gràcies! He rebut la teva opinió i la publicaré aviat.'}
+ else{$('oout').textContent="No s'ha pogut enviar. Torna-ho a provar o envia-la per WhatsApp.";$('owa').href='https://wa.me/'+TELEFONO+'?text='+encodeURIComponent('Hola! Et deixo la meva opinió de les classes.\n'+Object.entries(d).map(x=>x.join(': ')).join('\n'))}
+ $('owa').hidden=ok;$('oout').hidden=false});
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();const v=i=>$(i).value.trim(),p=preu();if(!p||$('miel').value)return;
- const casa=v('lugar')=='teva',dades={'Nom':v('nombre'),'Telèfon':v('tel'),'Edat':v('edades'),'Alumnes':v('alumnos'),'Caixa':v('grupo'),'Lloc':casa?'A domicili: '+v('municipi'):'Venen a Manresa','Transport':p.t+' €','Preu per classe':p.total+' €','Dies i hores':v('dias')||'-','Comentaris':v('nota')||'-'};
- const b=$('enviar');b.disabled=true;b.textContent='Enviant…';let ok=false;
- try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000),
-  q=await fetch('https://formsubmit.co/ajax/'+CORREO,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...dades,...(v('correu')?{email:v('correu')}:{}),_subject:'clase lego registrada',_template:'table'})});
-  clearTimeout(t);ok=q.ok&&String((await q.json()).success)=='true'}catch{}
+ const casa=v('lugar')=='teva',dades={'Nom':v('nombre'),'Telèfon':v('tel'),'Edat':v('edades'),'Alumnes':v('alumnos'),'Caixa':v('grupo'),'Lloc':casa?'A domicili: '+v('municipi'):'Venen a Manresa','Transport':p.t+' €',[p.val?'Preu primera classe':'Preu per classe']:p.total+' €','Codi de descompte':p.codi,'Dies i hores':v('dias')||'-','Comentaris':v('nota')||'-'};
+ const b=$('enviar');b.disabled=true;b.textContent='Enviant…';const ok=await envia({...dades,...(v('correu')?{email:v('correu')}:{})},'clase lego registrada');
  b.disabled=false;b.textContent='Enviar';
  if(ok){$('f').reset();preu();$('out').textContent='Gràcies! He rebut la teva sol·licitud i et respondré aviat.';$('wa').hidden=true}
  else{$('out').textContent="No s'ha pogut enviar. Torna-ho a provar o envia'm les mateixes dades per WhatsApp.";$('wa').href='https://wa.me/'+TELEFONO+'?text='+encodeURIComponent('Hola! Vull demanar una classe de robòtica.\n'+Object.entries(dades).map(x=>x.join(': ')).join('\n'));$('wa').hidden=false}
