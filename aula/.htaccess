@@ -1,0 +1,6 @@
+<IfModule mod_headers.c>
+Header set Content-Security-Policy "frame-ancestors 'none'"
+Header set X-Content-Type-Options "nosniff"
+Header set Cache-Control "no-cache"
+Header set X-Robots-Tag "noindex"
+</IfModule>
