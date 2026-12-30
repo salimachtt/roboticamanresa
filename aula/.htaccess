@@ -2,5 +2,9 @@
 Header set Content-Security-Policy "frame-ancestors 'none'"
 Header set X-Content-Type-Options "nosniff"
 Header set Cache-Control "no-cache"
-Header set X-Robots-Tag "noindex"
+</IfModule>
+<IfModule mod_mime.c>
+AddType application/octet-stream .sb3 .stl
+AddType application/vnd.openxmlformats-officedocument.spreadsheetml.sheet .xlsx
+AddType font/woff2 .woff2
 </IfModule>
