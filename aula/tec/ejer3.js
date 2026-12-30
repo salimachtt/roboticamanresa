@@ -152,7 +152,7 @@ W.heat=(el,o,A)=>{
  const C1=v=>st.o==='>'?v>st.n:st.o==='<'?v<st.n:v===st.n;
  const ver=()=>{const bien=st.o==='>'&&(st.n===4||st.n===3||st.n===2||st.n===1);A.save();ped.textContent=st.ok?'Colour turns numbers into a picture.':bien?'Now the high numbers are red. In three seconds: which is the worst place? Tap it.':'Make a rule that paints the places with many lights.';
   t.solo(h('table',{class:'xl'},h('thead',{},h('tr',{},['Place','Break','Lunch','After','Average'].map(x=>h('td',{class:'cb'},x)))),h('tbody',{},V.map(([p,v,m],i)=>h('tr',{},h('td',{},h('button',{type:'button',class:'cab1',onclick:()=>{if(!bien){av.di('First make a good rule.','pista');return}if(i===2){st.ok=1;av.di('The library: 6 lights on average, in an empty room.','si');A.done(true);ver()}else av.di(`${p}: ${nf(m,1)} on average. Another place is worse.`,'no')}},p)),v.map(x=>h('td',{class:'n '+(C1(x)?'rojo':'')},x)),h('td',{class:'n '+(C1(m)?'rojo':'')},h('b',{},nf(m,1))))))))};
- el.mas(ped,h('div',{class:'p fila gra'},'If the value is',s,n,'paint the cell red'),t,av,h('p',{class:'chico'},'In Excel: Home, Conditional formatting, Highlight cell rules. In Spanish: Inicio, Formato condicional.'));ver()};
+ el.mas(ped,h('div',{class:'p fila gra'},'If the value is',s,n,'paint the cell red'),t,av,h('p',{class:'chico'},'In Excel: Home, Conditional formatting, Highlight cell rules. In Catalan: Inici, Format condicional.'));ver()};
 
 /* whatif: hoy y con nuestra idea */
 W.whatif=(el,o,A)=>{
