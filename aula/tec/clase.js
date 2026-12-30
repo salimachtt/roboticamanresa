@@ -12,6 +12,7 @@ const util=k=>k.flat(9).filter(c=>c!=null&&c!==false&&c!==''&&c!==0);
 Element.prototype.mas=function(...k){this.append(...util(k))};Element.prototype.solo=function(...k){this.replaceChildren(...util(k))};
 const svg=(vb,inner,a)=>h('span',{class:'dib '+(a&&a.class||''),style:a&&a.style,html:`<svg viewBox="${vb}" preserveAspectRatio="${a&&a.par||"xMidYMid meet"}" ${a&&a.alt?`role="img" aria-label="${a.alt}"`:'aria-hidden="true"'}>${inner}</svg>`});
 const IC={
+cubo:'<path d="M12 3 4 7.500v9L12 21l8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/>',
 home:'<path d="M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5"/>',next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',time:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',
 qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',ok:'<path d="m5 13 4.5 4.5L19 7"/>',no:'<path d="m7 7 10 10M17 7 7 17"/>',
 play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',stop:'<path d="M7 7h10v10H7z" fill="currentColor"/>',again:'<path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/>',down:'<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',up:'<path d="m6 14 6-6 6 6"/>',dn:'<path d="m6 10 6 6 6-6"/>',
@@ -31,7 +32,7 @@ let ST={};try{ST=JSON.parse(sessionStorage.getItem('tec')||'{}')}catch(e){}
 const guarda=()=>{try{sessionStorage.setItem('tec',JSON.stringify(ST))}catch(e){}};
 const qs=new URLSearchParams(location.search);
 if(/^[ep]$/.test(qs.get('k')||''))ST.kit=qs.get('k');
-if(qs.has('l'))ST.luz=(qs.get('l')||'').split(',').filter(x=>/^[456]-[12]-[1-6]$/.test(x));
+if(qs.has('l'))ST.luz=(qs.get('l')||'').split(',').filter(x=>/^[456]-[012]-[1-6]$/.test(x));
 guarda();
 const kit=()=>ST.kit==='e'?'e':'p';
 /* Opción que cambia según la caja: {e:…,p:…} */
@@ -43,11 +44,12 @@ const son={ok:()=>{nota(660,.12);nota(880,.2,.1)},no:()=>nota(196,.22),tap:()=>n
 
 /* Sesiones */
 const FA=['Start','Learn','Practise','Make','Share'],COL={4:'Smart Library',5:'Smart Classroom',6:'Smart Solutions'};
-const ses=id=>{const[g,p,s]=id.split('-').map(Number);return TEC.c[g]?.p[p-1]?.s[s-1]};
-const ids=()=>[4,5,6].flatMap(g=>TEC.c[g].p.flatMap((p,i)=>p.s.map((s,j)=>`${g}-${i+1}-${j+1}`)));
+const ses=id=>{const[g,p,s]=id.split('-').map(Number);return(p?TEC.c[g]?.p[p-1]:TEC.c[g]?.x)?.s[s-1]};
+const pro=(g,p)=>+p?TEC.c[g].p[p-1]:TEC.c[g].x;
+const ids=()=>[4,5,6].flatMap(g=>[...TEC.c[g].x.s.map((s,j)=>`${g}-0-${j+1}`),...TEC.c[g].p.flatMap((p,i)=>p.s.map((s,j)=>`${g}-${i+1}-${j+1}`))]);
 let R={},limpiar=[];
 const fuera=f=>limpiar.push(f);
-const ruta=()=>{const m=/^#([456]-[12]-[1-6])(?:\/([\w]+))?/.exec(location.hash);return m&&ses(m[1])?{id:m[1],p:m[2]||''}:{}};
+const ruta=()=>{const t=/^#3d(?:\/(\w+))?$/.exec(location.hash);if(t)return{t:'3d',m:t[1]||''};const m=/^#([456]-[012]-[1-6])(?:\/([\w]+))?/.exec(location.hash);return m&&ses(m[1])?{id:m[1],p:m[2]||''}:{}};
 const ir=x=>{location.hash=x};
 const estado=(id,p)=>{const k=id+'/'+p;return ST[k]=ST[k]||{}};
 const hecho=(id,p)=>!!(ST[id+'/'+p]&&ST[id+'/'+p].ok);
@@ -58,6 +60,7 @@ const luz=id=>hecho(id,'exit')||(ST.luz||[]).includes(id);
 function pinta(){
  limpiar.forEach(f=>{try{f()}catch(e){}});limpiar=[];
  R=ruta();const app=$('#app');app.textContent='';
+ if(R.t==='3d'){document.body.className='s3';sala(app,R.m);return}
  if(!R.id){document.title='Smart School';document.body.className='casa';app.mas(casa());return}
  const L=pant(R.id),i=R.p?L.findIndex(x=>x.id===R.p):-1,s=ses(R.id);
  if(R.p&&i<0){ir('#'+R.id);return}
@@ -93,7 +96,7 @@ function portada(m,L){
  m.mas(h('section',{class:'porta'},
   h('div',{class:'cuadro'},escena(R.id)),
   h('div',{class:'ptx'},
-   h('p',{class:'mig'},`Grade ${g} · ${TEC.c[g].p[p-1].t} · Session ${n}`),
+   h('p',{class:'mig'},`Grade ${g} · ${pro(g,p).t} · Session ${n}`),
    h('h1',{},s.t),
    h('ul',{class:'metas'},s.g.map(x=>h('li',{},ic('ok'),x))),
    h('ol',{class:'agenda'},L.map((x,i)=>h('li',{class:'p'+FA.indexOf(x.f)},h('a',{href:'#'+R.id+'/'+x.id,class:hecho(R.id,x.id)?'si':''},h('i',{},hecho(R.id,x.id)?ic('ok'):i+1),h('span',{},K(x.h)),x.m&&h('small',{},x.m+' min'))))))))}
@@ -103,7 +106,7 @@ function pantalla(m,x,i){
  const caja=h('div',{class:'caja'});
  m.mas(h('section',{class:'sc sc-'+x.id},
   h('div',{class:'cab'},h('div',{},h('h1',{},K(x.h)),x.p&&h('p',{class:'lead'},K(x.p))),h('span',{class:'fase'},x.f)),caja));
- const L=(x.ws||[x.w]).map(K).filter(Boolean);
+ const L=(x.ws||[x.w]).map(w=>typeof w==='function'?w():K(w)).filter(Boolean);
  const fin=(j,ok=true)=>{const z=st.w=st.w||{};if(ok===!!z[j])return;z[j]=ok;
   const todo=L.every((_,n)=>z[n]);if(todo&&!st.ok){st.ok=1;son.fin();marca(pid);voz('Screen finished')}
   tabs();guarda()};
@@ -196,15 +199,15 @@ umbral:_suelo+_l('M30 126V28M30 126h146',4)+_p('M34 122c24-4 36-70 66-70s44 66 7
 pieza:_suelo+_r(36,62,128,40,_B,20,`stroke="${_N}" stroke-width="4"`)+_c(64,82,10,_W,`stroke="${_N}" stroke-width="4"`)+_c(100,82,10,_W,`stroke="${_N}" stroke-width="4"`)+_c(136,82,10,_W,`stroke="${_N}" stroke-width="4"`)+_l('M64 44h36M64 38v12M100 38v12',3),
 prueba:_suelo+_rob(22,84,.8)+_r(96,30,76,96,_W,6,`stroke="${_N}" stroke-width="4"`)+[0,1,2,3,4].map(i=>_c(114,46+i*16,5,i===2?_R:_G)+_l(`M126 ${46+i*16}h32`,4,'#b8c4da')).join('')};
 const dib=(n,c)=>svg('0 0 200 150',DB[n]||DB.robot,{class:c||''});
-const ESC={'4-1-1':'lupa','4-1-2':'tabla','4-1-3':'formas','4-1-4':'quiz','4-1-5':'lectores','4-2-1':'robot','4-2-2':'estante','4-2-3':'color','4-2-4':'cartel','4-2-5':'prueba','4-2-6':'feria','5-1-1':'regla','5-1-2':'aula3d','5-1-3':'dinero','5-1-4':'lampara','5-1-5':'voz','5-2-1':'sensor','5-2-2':'puerta','5-2-3':'pixel','5-2-4':'carta','5-2-5':'engranes','5-2-6':'feria','6-1-1':'lupa','6-1-2':'datos','6-1-3':'calor','6-1-4':'mandos','6-1-5':'balanza','6-2-1':'idea','6-2-2':'umbral','6-2-3':'pieza','6-2-4':'prueba','6-2-5':'grafico','6-2-6':'feria'};
+const ESC={'4-0-1':'tabla','4-0-2':'grafico','5-0-1':'tabla','5-0-2':'grafico','6-0-1':'tabla','6-0-2':'grafico','4-1-1':'lupa','4-1-2':'tabla','4-1-3':'formas','4-1-4':'quiz','4-1-5':'lectores','4-2-1':'robot','4-2-2':'estante','4-2-3':'color','4-2-4':'cartel','4-2-5':'prueba','4-2-6':'feria','5-1-1':'regla','5-1-2':'aula3d','5-1-3':'dinero','5-1-4':'lampara','5-1-5':'voz','5-2-1':'sensor','5-2-2':'puerta','5-2-3':'pixel','5-2-4':'carta','5-2-5':'engranes','5-2-6':'feria','6-1-1':'lupa','6-1-2':'datos','6-1-3':'calor','6-1-4':'mandos','6-1-5':'balanza','6-2-1':'idea','6-2-2':'umbral','6-2-3':'pieza','6-2-4':'prueba','6-2-5':'grafico','6-2-6':'feria'};
 const escena=id=>dib(ESC[id]);
 /* El edificio: cada ventana es una sesión y se enciende al terminarla */
 function casa(){
  const T=ids(),on=T.filter(luz).length;
  const pl=g=>h('section',{class:'planta pl'+g,'aria-label':'Grade '+g},h('div',{class:'rot'},h('b',{},'Grade '+g),h('h2',{},COL[g]),h('p',{},{4:'Helps every reader find a book.',5:'Saves energy and sends messages.',6:'Finds real problems and solves them.'}[g])),
-  h('div',{class:'alas'},TEC.c[g].p.map((p,i)=>h('div',{class:'ala'},h('p',{},p.t),h('div',{class:'vens'},p.s.map((s,j)=>{const id=`${g}-${i+1}-${j+1}`,o=luz(id);return h('a',{href:'#'+id,class:'ven'+(o?' on':''),title:s.t,'aria-label':`Session ${j+1}: ${s.t}${o?', done':''}`},h('span',{},j+1))}))))));
+  h('div',{class:'alas'},[TEC.c[g].x,...TEC.c[g].p].map((p,i)=>h('div',{class:'ala'+(i?'':' xl')},h('p',{},i?p.t:'Excel Lab'),h('div',{class:'vens'},p.s.map((s,j)=>{const id=`${g}-${i}-${j+1}`,o=luz(id);return h('a',{href:'#'+id,class:'ven'+(o?' on':''),title:s.t,'aria-label':`Session ${j+1}: ${s.t}${o?', done':''}`},h('span',{},j+1))}))))));
  const m=/^#([\d-]+)/.exec(ST.ult||'');
- return h('main',{class:'esc',id:'m',tabindex:'-1'},h('div',{},h('div',{class:'tit'},h('h1',{},'Smart School'),h('p',{},on?`${on} of ${T.length} windows are on. Finish a session to turn on its light.`:'Three floors, six projects. Finish a session to turn on its window.')),
+ return h('main',{class:'esc',id:'m',tabindex:'-1'},h('div',{},h('div',{class:'tit'},h('h1',{},'Smart School'),h('p',{},on?`${on} of ${T.length} windows are on. Finish a session to turn on its light.`:'Three floors, six projects. Finish a session to turn on its window.'),h('a',{class:'b sala3',href:'#3d'},ic('cubo'),h('span',{},'3D Room'))),
   svg('0 0 1000 70',`<path d="M8 68 60 14h880l52 54z" fill="#ff9f73" stroke="#131a3a" stroke-width="4" stroke-linejoin="round"/><path d="M430 14v-8h140v8M700 14v-10h26v10" fill="#fff" stroke="#131a3a" stroke-width="4"/><path d="M440 41h120" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`,{class:'tejado',par:'none'}),
   [6,5,4].map(pl),h('div',{class:'suelo'}),
   m&&ses(m[1])&&h('div',{class:'fila acc'},h('a',{class:'b fuerte',href:ST.ult},ic('play'),h('span',{},'Continue: '+ses(m[1]).t)),btn('Start a new visit',()=>{const k=ST.kit,l=ST.luz;ST={};if(k)ST.kit=k;if(l)ST.luz=l;guarda();pinta()},'again'))))}

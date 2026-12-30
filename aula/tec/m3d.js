@@ -1,0 +1,34 @@
+/* Modelos en 3D: ejercicio 'lego' y sala con todos los modelos */
+'use strict';
+const M3={parts:['Meet the parts','Which part is an input? Which one is an output?'],base:['The robot base','Two wheels, and a part that slides on the floor.'],robot:['The library robot','It reads the colour of the card and goes to the shelf.'],door:['The door and the counter','It opens the door and counts the people.'],message:['The message station','One colour, one message.'],lights:['The light reminder','Nobody in the room? It writes OFF?'],sorter:['The recycling sorter','Blue goes to paper. The rest goes to the other box.']};
+const E3={base:'one motor on the left side. The other wheel turns free.',lights:'Essential has no distance sensor. Look at the sorter.'};
+const id3=m=>LEGO.m[m+'-'+kit()]?m+'-'+kit():LEGO.m[m+'-p']?m+'-p':null;
+let libP;const cargaL=()=>libP=libP||Promise.all([carga3(),LEGO_ok()]).then(()=>Tres.cargaPiezas('piezas.bin')).catch(e=>{libP=null;throw e});
+const LEGO_ok=()=>typeof LEGO==='undefined'?Promise.reject():Promise.resolve();
+/* o.m: un modelo o varios para elegir. A.done al ver el último paso o al verlo funcionar */
+W.lego=(el,o,A)=>{
+ const st=A.st,L=[].concat(K(o.m)).filter(id3);if(!L.includes(st.m)){st.m=L[0];st.n=null}let V=null,vivo=true;
+ const z=h('div',{class:'v3 v3l',role:'img'}),lado=h('div',{class:'gr l3l'}),di=h('p',{class:'dice',role:'status'});
+ fuera(()=>{vivo=false;V&&V.fin();V=null});
+ const vis=h('div',{class:'mandos'},[['prev','Turn left',()=>V&&V.gira(-.5)],['next','Turn right',()=>V&&V.gira(.5)],['up','Look from above',()=>V&&V.gira(0,-.35)],['dn','Look from below',()=>V&&V.gira(0,.35)],['plus','Closer',()=>V&&V.zoom(.82)],['less','Further',()=>V&&V.zoom(1.22)]].map(([i,t,f])=>h('button',{type:'button',class:'b ico','aria-label':t,title:t,onclick:f},ic(i))));
+ const eli=h('div',{class:'fila eli'}),caja=h('div',{class:'v3c'},h('div',{class:'v3m'},z,di),vis);
+ const monta=()=>{const id=id3(st.m),D=LEGO.m[id],N=D.s.length,unico=st.m==='parts';let modo=st.n?'pasos':'todo';if(V){V.fin();V=null}z.textContent='';z.setAttribute('aria-label','3D model: '+M3[st.m][0]+'. Drag to turn it.');z.mas(h('p',{class:'chico'},'Loading 3D…'));di.textContent='';
+  const t=h('div',{class:'p gr'}),ac=h('div',{class:'fila'});let nom=true;
+  const nb=h('button',{type:'button',class:'b','aria-pressed':'true',onclick:()=>{nom=!nom;nb.setAttribute('aria-pressed',String(nom));V&&V.nombres(nom)}},ic('talk'),h('span',{},'Names'));
+  const ver=()=>{ac.textContent='';t.textContent='';
+   if(unico){t.mas(h('h2',{},M3.parts[0]),h('ul',{class:'bul gra'},D.et.map(e=>h('li',{},h('b',{},e[0]),', '+e[1]))));ac.mas(nb);A.done(true);return}
+   if(modo==='pasos'){t.mas(h('h2',{},`Step ${st.n} of ${N}`),h('p',{class:'gra'},D.s[st.n-1]),h('p',{class:'pzs'},(V?V.piezas(st.n):[]).map(([a,b])=>h('span',{},`${b} × ${a}`))),h('div',{class:'fila'},btn('Before',()=>va(st.n-1),'prev'),st.n<N?btn('Next step',()=>va(st.n+1),'next','fuerte'):btn('Watch it work',juega,'play','fuerte')));t.querySelectorAll('button')[0].disabled=st.n<2;ac.mas(btn('See it finished',todo,'ok'),nb)}
+   else t.mas(h('h2',{},M3[st.m][0]),h('p',{class:'gra'},M3[st.m][1]),kit()==='e'&&E3[st.m]&&h('p',{class:'chico'},'With Essential: '+E3[st.m]),h('div',{class:'fila'},modo==='anima'?btn('Stop',()=>todo(),'stop','fuerte'):btn('Watch it work',juega,'play','fuerte'),btn(`Build it: ${N} steps`,()=>va(1),'list',modo==='anima'?'':'')),h('div',{class:'fila'},nb))};
+  const va=n=>{if(!V)return;modo='pasos';st.n=clamp(n,1,N);A.save();di.textContent='';V.nombres(nom);V.paso(st.n,!quieto);ver();if(st.n===N)A.done(true)},todo=()=>{modo='todo';st.n=null;A.save();di.textContent='';if(V){V.nombres(nom);V.entero()}ver()},juega=()=>{if(!V)return;modo='anima';st.n=null;A.save();ver();A.done(true);let u='';V.nombres(false);V.juega(x=>{if(x!==u){u=x;di.textContent=x}})};
+  eli.solo(L.length>1&&L.map(x=>h('button',{type:'button',class:'cara','aria-pressed':String(x===st.m),onclick:()=>{st.m=x;st.n=null;A.save();monta()}},M3[x][0])));eli.hidden=L.length<2;lado.solo(t,ac,h('p',{class:'chico'},'Drag to turn the model. Pinch or use the wheel to come closer. The letters are the ports of the hub.'));ver();
+  cargaL().then(()=>{if(!vivo||id!==id3(st.m))return;z.textContent='';try{V=Tres.lego(z,{D:LEGO,id,quieto});W.lego.v=V;if(modo==='pasos')V.paso(st.n,false);ver()}catch(e){console.warn(e);V=null;z.solo(h('p',{class:'chico'},'This device cannot show 3D. Read the steps on this page.'))}}).catch(()=>{if(vivo)z.solo(h('p',{class:'chico'},'The 3D model did not load. Check the connection and open the screen again.'))})};
+ el.mas(eli,h('div',{class:'lat l3 l3g'},caja,lado));monta()};
+
+/* Sala 3D: #3d y #3d/robot */
+const T3=[['5-1-2','aula','The classroom to scale','Seven steps in Tinkercad'],['4-2-4','cartel','The shelf sign','Base, icon and word'],['6-2-3','soporte','The sensor bracket','Holes with the LEGO distance']];
+const busca3=(id,q)=>{const s=pant(id).find(s=>(s.ws||[s.w]).some(w=>Array.isArray(w)&&w[0]==='cad'&&w[1].q===q));return s?'#'+id+'/'+s.id:'#'+id};
+function barra3(t){return h('header',{class:'top'},h('a',{class:'b ico',href:t?'#3d':'#','aria-label':t?'All the models':'Home'},ic(t?'prev':'home')),h('strong',{class:'tit3'},t||'3D Room'),h('button',{class:'b kit',type:'button','aria-label':'Change LEGO set. Now: SPIKE '+(kit()==='e'?'Essential':'Prime'),onclick:()=>{ST.kit=kit()==='e'?'p':'e';guarda();pinta()}},kit()==='e'?'Essential':'Prime'),h('button',{class:'b ico qr',type:'button','aria-label':'Show the QR code of this screen',onclick:dlgQR},ic('qr')),document.fullscreenEnabled&&h('button',{class:'b ico full',type:'button','aria-label':'Full screen',onclick:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})},ic('full')))}
+function sala(app,m){
+ if(m&&M3[m]&&id3(m)){document.title=M3[m][0];const c=h('div',{class:'cuerpo'});app.mas(barra3(M3[m][0]),h('main',{id:'m',tabindex:'-1',class:'uno3'},c));const e=estado('3d',m);W.lego(c,{m},{st:e,save:guarda,done(){},again(){}});return}
+ document.title='3D Room';const g=(t,L)=>h('section',{},h('h2',{},t),h('div',{class:'sala3d'},L));
+ app.mas(barra3(),h('main',{id:'m',tabindex:'-1',class:'sal3'},g('LEGO Spike',Object.keys(M3).map(k=>{const id=id3(k),si=LEGO.m[k+'-'+kit()];return h('a',{href:'#3d/'+k,class:'c3'},h('img',{src:'3d/'+id+'.webp',alt:'',width:440,height:330,loading:'lazy'}),h('b',{},M3[k][0]),h('small',{},si?M3[k][1]:'Only with SPIKE Prime'))})),g('Tinkercad',T3.map(([id,q,t,d])=>h('a',{href:busca3(id,q),class:'c3'},h('img',{src:'3d/'+q+'.webp',alt:'',width:440,height:330,loading:'lazy'}),h('b',{},t),h('small',{},d)))),h('p',{class:'chico'},'LEGO parts: LDraw.org Parts Library, CC BY 2.0. LEGO and SPIKE are trademarks of the LEGO Group, which does not sponsor this page.')))}
