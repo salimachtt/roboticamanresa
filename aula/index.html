@@ -203,7 +203,7 @@ a[href^="tel:"]{display:inline-block;padding:11px 6px;margin:-11px -6px;font-wei
 @supports (color:light-dark(#fff,#000)){:root{--tin:light-dark(#1a1d36,#1a1816);--bg:light-dark(#fff,#1a1816);--soft:light-dark(#f4f4fd,#282522);--line:light-dark(#e2e4f0,#403b36);--ink:light-dark(#1a1d36,#f0ebe4);--mut:light-dark(#5a5f7d,#b8afa4);
 --blue:light-dark(#4f46e5,#ead9b8);--blueink:light-dark(#4f46e5,#f7f0e2);--sob:light-dark(#fff,#1a1816);--sun:light-dark(#dddcff,#ded0b6);
 --l1:light-dark(#e3e3ff,#37322d);--l2:light-dark(#bab8ff,#62594f);--l3:light-dark(#665ff0,#a69987);--l4:light-dark(#37309e,#ead9b8);--t1:light-dark(#1a1d36,#f0ebe4);--t2:light-dark(#1a1d36,#fff);--t3:light-dark(#fff,#1a1816);--t4:light-dark(#fff,#1a1816);--nn:light-dark(#a7adbf,#b5ab9d)}
-.top{background-color:light-dark(#4f46e5,#282522)}.top .seg{background:light-dark(#0c1f8059,#0000004d)}
+.top{background-color:light-dark(#4f46e5,#3b352f)}.top .seg{background:light-dark(#0c1f8059,#0000004d)}
 .btn.pri,.cd[aria-pressed=true]>b,.calO[aria-pressed=true] .chk{color:var(--sob)}
 :focus-visible{outline-color:light-dark(#8f8bff,#f7e6c2)}dialog::backdrop{background:light-dark(#0a1030a6,#000000b3)}
 .cds i.ev,.pt.ev{--c:light-dark(#8f8bff,#d8c7a5)}.cds i.ev{background:light-dark(#bab8ff,#d8c7a5)}
@@ -213,6 +213,22 @@ body:not(.tecn) .note.y{background:light-dark(var(--sun),#35302b);color:light-da
 .link{text-decoration-line:underline;text-decoration-color:light-dark(transparent,#9a8d7b);text-underline-offset:3px}}
 @supports (color:light-dark(#fff,#000)){[stroke="#1a1d36"]{stroke:var(--tin)}[fill="#1a1d36"]{fill:var(--tin)}}
 .tprox.card .btn:not(.pri):not(.sun):not(.med):not(.x){background:#fff;color:var(--tin)}@supports (color:light-dark(#fff,#000)){.tprox.card .btn.pri{background:light-dark(#4f46e5,#1a1816);color:#fff}}
+/* ---------- Capçalera amb onades, sense quadrícula ---------- */
+:root{--ona:26px}@media(max-width:759px){:root{--ona:17px}}@media(max-height:480px){:root{--ona:11px}}
+.top,.tecn:not(.fuera) .top,.climn:not(.fuera) .top,.debn:not(.fuera) .top{background-image:none}
+.top{position:relative;padding-bottom:calc(var(--ona) + 15px)}@media(max-height:480px){.top{padding-bottom:calc(var(--ona) + 8px)}}
+.top::after{content:"";position:absolute;inset:auto 0 -1px;height:var(--ona);background:var(--bg);pointer-events:none;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C100-4 200-4 300 20S500 44 600 20V41H0Z'/%3E%3C/svg%3E") 0 100%/calc(var(--ona)*22) 100% repeat-x;-webkit-mask:var(--m);mask:var(--m)}
+/* ---------- Colors pastel per àrea (Socials blau, Anglès verd) i per fitxa (bàsica verda, intermèdia groga, avançada vermella) ---------- */
+.ar1{--c:#b7e7c5;--pin:#b7e7c5}.ar2{--c:#b5dbf8;--pin:#b5dbf8}.ar3{--c:#ffe3b0;--pin:#ffe3b0}.ar4{--c:#ffcfdc;--pin:#ffcfdc}.ar5{--c:#d3d2ff;--pin:#d3d2ff}.ar6{--c:#f2cdf7;--pin:#f2cdf7}.ar7{--c:#dcdcdc;--pin:#dcdcdc}
+.fnv1{--f:#c9efb6}.fnv2{--f:#ffeaa0}.fnv3{--f:#ffc3bd}
+.ptA{display:inline-block;width:11px;height:11px;border-radius:4px;background:var(--f,var(--c));margin-inline-end:6px;outline:1px solid #0003}
+.dspR,.pinD{background:linear-gradient(100deg,#b5dbf8,#b7e7c5)}.pinD[class*=" ar"]{background:var(--pin)}.nivs .fila>span{display:flex;align-items:center}.dspI{border-inline-start:6px solid var(--pin);padding-inline-start:12px}
+.arH{display:inline-block;background:var(--c);color:var(--tin);border-radius:12px;padding:5px 14px;margin-bottom:12px;font-size:20px}.card.arK{border-top:6px solid var(--c)}
+.E .dba{background:#b7e7c5}.S .dba{background:#b5dbf8}
+.btn.fnv,.tag.fnv{background:var(--f)!important;color:var(--tin)!important}
+.fnS button:nth-child(1){--f:#c9efb6}.fnS button:nth-child(2){--f:#ffeaa0}.fnS button:nth-child(3){--f:#ffc3bd}.fnS button{box-shadow:inset 0 -4px 0 var(--f)}.fnS button[aria-pressed=true]{background:var(--f);color:var(--tin);font-weight:600;box-shadow:inset 0 0 0 2px light-dark(#1a1d3633,transparent)}
+.avz[data-det^="v2|"]{border-color:#ffeaa0}.avz[data-det^="v3|"]{border-color:#ffc3bd}
+.seg [data-a=pa][data-x="Anglès"],.seg [data-a=niv-ar][data-x="Anglès"]{--c:#b7e7c5;box-shadow:inset 0 -4px 0 var(--c)}.seg [data-a=pa][data-x="Estudis Socials"],.seg [data-a=niv-ar][data-x="Estudis Socials"]{--c:#b5dbf8;box-shadow:inset 0 -4px 0 var(--c)}.seg [data-a=pa][data-x]:not([data-x=""])[aria-pressed=true],.seg [data-a=niv-ar][aria-pressed=true]{background:var(--c,var(--ink));color:var(--tin);box-shadow:none}
 </style>
 </head>
 <body class="fuera">
